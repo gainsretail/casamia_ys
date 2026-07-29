@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#EEE8E0">
+<title>여수 까사미아</title>
+<meta name="description" content="안 맞는 가구는 권하지 않습니다. 여수 까사미아 — 전남 여수시 선소로 120 · 매일 11:00-19:00 · 전용/공용 주차장 완비. 카카오톡으로 상담 문의를 남겨주시면 가장 좋은 조건으로 견적 안내드리겠습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여수 까사미아">
+<meta property="og:description" content="안 맞는 가구는 권하지 않습니다 — 팔기 전에 먼저 재보고 그려드리는 여수 까사미아.">
+<meta name="naver-site-verification" content="">
+<style>
+/* ============================================================
+   1. 디자인 토큰 — 여기 색상만 바꾸면 전체 테마가 바뀝니다
+   ============================================================ */
+:root{
+  --bg:#EEE8E0;            /* 페이지 배경 (웜 베이지) */
+  --card:#FFFFFF;          /* 카드 배경 */
+  --ink:#221E1A;           /* 기본 텍스트 */
+  --ink-2:#5B5349;         /* 보조 텍스트 */
+  --line:#E2DAD0;          /* 구분선 */
+  --brand:#8C6B4F;         /* 브랜드 포인트 (우드 브라운) */
+  --brand-deep:#4A3628;    /* 진한 브랜드 */
+  --accent:#F2B324;        /* 강조 배너 (옐로우) */
+  --accent-2:#7C1F2E;      /* 강조 배너 (딥레드) */
+  --olive:#DCE0C4;         /* 서브 배너 (올리브) */
+  --kakao:#FEE500;
+  --kakao-ink:#191600;
+  --radius:18px;
+  --shadow:0 2px 14px rgba(74,54,40,.08);
+  --shadow-lg:0 8px 30px rgba(74,54,40,.14);
+  --max:480px;             /* 모바일 우선 최대 폭 */
+}
+
+/* ============================================================
+   2. 리셋 & 기본
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",
+              -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+
+/* 데스크톱에서 모바일 프레임처럼 보이게 */
+.shell{
+  max-width:var(--max);
+  margin:0 auto;
+  background:var(--bg);
+  min-height:100vh;
+  position:relative;
+  padding-bottom:104px;   /* 하단 고정 CTA 여백 */
+  box-shadow:0 0 60px rgba(74,54,40,.10);
+}
+
+/* ============================================================
+   3. 상단 커버 + 로고
+   ============================================================ */
+.cover{position:relative;height:230px;overflow:hidden}
+.cover svg{width:100%;height:100%}
+
+.cover-top{
+  position:absolute;top:14px;left:0;right:0;
+  display:flex;justify-content:space-between;
+  padding:0 16px;z-index:5;
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.92);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow);
+  transition:transform .18s ease, background .18s ease;
+}
+.icon-btn:hover{transform:scale(1.07)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn.on{background:var(--brand);color:#fff}
+
+.logo-wrap{
+  position:relative;
+  margin:-56px auto 0;
+  width:112px;height:112px;
+  border-radius:34px;
+  background:var(--card);
+  box-shadow:var(--shadow-lg);
+  display:grid;place-items:center;
+  z-index:4;
+}
+.logo-mark{font-size:22px;letter-spacing:-.5px;font-weight:600;color:var(--brand-deep)}
+.logo-sub{font-size:10px;letter-spacing:3px;color:var(--ink-2);margin-top:2px;text-align:center}
+
+/* ============================================================
+   4. 프로필 소개
+   ============================================================ */
+.intro{padding:20px 26px 4px;text-align:center}
+.intro h1{margin:0 0 12px;font-size:19px;font-weight:700;letter-spacing:-.4px}
+.intro p{margin:0;font-size:13.5px;color:var(--ink-2);white-space:pre-line}
+.intro .lead{
+  font-weight:600;color:var(--ink);font-size:14.5px;
+  line-height:1.95;margin-bottom:16px;
+}
+
+/* SNS 아이콘 줄 */
+.socials{
+  display:flex;justify-content:center;gap:20px;
+  padding:26px 0 6px;flex-wrap:wrap;
+}
+.social{
+  width:38px;height:38px;display:grid;place-items:center;
+  color:var(--ink);transition:transform .2s ease,opacity .2s ease;
+}
+.social:hover{transform:translateY(-3px)}
+.social:active{opacity:.6}
+
+/* ============================================================
+   5. 섹션 & 카드 공통
+   ============================================================ */
+.section{padding:12px 16px}
+.section-title{
+  text-align:center;font-size:14.5px;font-weight:700;
+  padding:18px 8px 14px;letter-spacing:-.3px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  margin-bottom:14px;
+}
+
+/* 가로형 링크 카드 (썸네일 + 텍스트) */
+.link-row{display:flex;align-items:center;gap:14px;padding:12px}
+.link-row .thumb{
+  flex:0 0 86px;height:86px;border-radius:12px;overflow:hidden;background:var(--olive);
+}
+.link-row .txt{font-size:13.5px;font-weight:600;line-height:1.5;letter-spacing:-.3px}
+.link-card{display:block;transition:transform .2s ease,box-shadow .2s ease}
+.link-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+/* 큰 배너 카드 (이미지 위 / 캡션 아래) */
+.banner-card .caption{
+  padding:14px 16px;font-size:13.5px;font-weight:600;
+  border-top:1px solid var(--line);letter-spacing:-.3px;
+}
+
+/* ============================================================
+   6. 슬라이드 배너
+   ============================================================ */
+.slider{position:relative;background:var(--card)}
+.slides{display:flex;transition:transform .55s cubic-bezier(.5,0,.2,1)}
+.slide{flex:0 0 100%}
+.slider-dots{
+  position:absolute;bottom:12px;left:0;right:0;
+  display:flex;justify-content:center;gap:7px;z-index:3;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.55);transition:all .3s ease;
+}
+.dot.on{background:#fff;width:20px;border-radius:4px}
+.slider-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(34,30,26,.34);color:#fff;
+  display:grid;place-items:center;z-index:3;
+  opacity:0;transition:opacity .25s ease;
+}
+.slider:hover .slider-nav{opacity:1}
+.slider-nav.prev{left:8px}
+.slider-nav.next{right:8px}
+
+/* ============================================================
+   7. 2단 그리드 기획전
+   ============================================================ */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.grid .thumb-box{aspect-ratio:1/1;overflow:hidden}
+.grid .cap{
+  padding:10px 11px 13px;font-size:12px;font-weight:600;line-height:1.45;
+  letter-spacing:-.3px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* ============================================================
+   8. 아코디언 소식란
+   ============================================================ */
+.acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.acc-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:16px 18px;text-align:left;
+  font-size:13.5px;font-weight:700;letter-spacing:-.3px;
+}
+.acc-head .chev{flex:0 0 auto;transition:transform .3s ease;color:var(--ink-2)}
+.acc.open .acc-head .chev{transform:rotate(180deg)}
+.acc-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .42s cubic-bezier(.4,0,.2,1);
+}
+.acc-body-inner{
+  padding:0 18px 18px;font-size:13px;color:var(--ink-2);
+  white-space:pre-line;border-top:1px solid var(--line);padding-top:14px;
+}
+.acc-body-inner .quote{
+  background:#F7F3EE;border-left:3px solid var(--brand);
+  border-radius:0 10px 10px 0;padding:12px 14px;margin:12px 0;
+  color:var(--ink);font-size:12.5px;
+}
+
+/* 종료 안내 박스 */
+.ended{
+  background:#F7F3EE;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:22px 18px;text-align:center;
+  font-size:13px;color:var(--ink-2);white-space:pre-line;margin-bottom:14px;
+}
+.ended strong{display:block;color:var(--ink);margin-bottom:8px;font-size:13.5px}
+
+/* ============================================================
+   9. 하단 고정 CTA
+   ============================================================ */
+.cta-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:center;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(238,232,224,.98) 55%,rgba(238,232,224,0));
+  pointer-events:none;
+}
+.cta-group{
+  pointer-events:auto;
+  display:flex;gap:9px;
+  width:100%;max-width:calc(var(--max) - 32px);
+}
+.cta{
+  flex:1 1 0;min-width:0;
+  height:54px;border-radius:16px;
+  background:var(--kakao);color:var(--kakao-ink);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:700;letter-spacing:-.3px;
+  white-space:nowrap;
+  box-shadow:0 6px 22px rgba(74,54,40,.22);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.cta-call{
+  flex:0 0 40%;
+  background:var(--brand-deep);color:#FFF6E9;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(74,54,40,.28)}
+.cta:active{transform:translateY(0) scale(.985)}
+
+/* 푸터 */
+.footer{text-align:center;padding:26px 20px 10px;font-size:11.5px;color:var(--ink-2);line-height:1.9}
+.footer .biz{opacity:.75;font-size:11px}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);
+  background:var(--brand-deep);color:#fff;
+  padding:11px 20px;border-radius:24px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .3s ease;z-index:80;
+  box-shadow:var(--shadow-lg);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 등장 애니메이션 */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ========== 커버 + 상단 버튼 ========== -->
+  <header class="cover">
+    <div class="cover-top">
+      <button class="icon-btn" id="shareBtn" aria-label="페이지 공유하기">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="bellBtn" aria-label="소식 알림 받기" aria-pressed="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 커버 이미지: 저녁 무렵 매장 외관을 SVG로 표현 -->
+    <svg viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="매장 외관 이미지">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2A2118"/><stop offset="100%" stop-color="#5A4433"/>
+        </linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFD79A"/><stop offset="100%" stop-color="#E09A3C"/>
+        </linearGradient>
+        <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="55%" stop-color="rgba(238,232,224,0)"/><stop offset="100%" stop-color="rgba(238,232,224,.85)"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="480" height="230" fill="url(#sky)"/>
+
+      <!-- 건물 본체 -->
+      <rect x="86" y="20" width="308" height="196" rx="4" fill="#3B2C20"/>
+      <!-- 층별 창문 (따뜻한 조명) -->
+      <g fill="url(#glow)">
+        <rect x="98"  y="34"  width="284" height="34" rx="3" opacity=".92"/>
+        <rect x="98"  y="80"  width="284" height="34" rx="3" opacity=".85"/>
+        <rect x="98"  y="126" width="284" height="34" rx="3" opacity=".9"/>
+        <rect x="112" y="172" width="256" height="44" rx="3" opacity=".96"/>
+      </g>
+      <!-- 창문 수직 프레임 -->
+      <g stroke="#3B2C20" stroke-width="4" opacity=".85">
+        <path d="M140 34v126M182 34v126M224 34v126M266 34v126M308 34v126M350 34v126"/>
+      </g>
+      <!-- 간판 -->
+      <rect x="196" y="88" width="88" height="20" rx="4" fill="#FFFDF8" opacity=".95"/>
+      <text x="240" y="102" font-size="11" font-family="sans-serif" font-weight="600"
+            fill="#4A3628" text-anchor="middle" letter-spacing="1">casamia</text>
+      <!-- 좌우 인접 건물 -->
+      <rect x="18" y="60" width="64" height="156" rx="3" fill="#33261C"/>
+      <rect x="398" y="72" width="66" height="144" rx="3" fill="#33261C"/>
+      <g fill="#E7B676" opacity=".55">
+        <rect x="28" y="74" width="44" height="16" rx="2"/><rect x="28" y="100" width="44" height="16" rx="2"/>
+        <rect x="408" y="86" width="46" height="16" rx="2"/><rect x="408" y="112" width="46" height="16" rx="2"/>
+      </g>
+      <!-- 가로수 -->
+      <g fill="#26301F" opacity=".9">
+        <ellipse cx="70" cy="182" rx="24" ry="32"/><ellipse cx="412" cy="188" rx="22" ry="28"/>
+      </g>
+      <!-- 인도 -->
+      <rect y="212" width="480" height="18" fill="#241C14"/>
+      <!-- 하단 페이드 (배경과 자연스럽게 연결) -->
+      <rect width="480" height="230" fill="url(#veil)"/>
+    </svg>
+  </header>
+
+  <!-- ========== 로고 ========== -->
+  <div class="logo-wrap">
+    <div>
+      <div class="logo-mark">casamia</div>
+      <div class="logo-sub">여 수 점</div>
+    </div>
+  </div>
+
+  <!-- ========== 소개 ========== -->
+  <section class="intro">
+    <h1>여수 까사미아</h1>
+    <p class="lead">싸게 드리는 이유까지 설명드립니다.
+팔기 전에 먼저 재보고 그려드립니다.
+안 맞는 가구는 권하지 않습니다.</p>
+    <p>거실부터 침실까지 직접 앉아보고 고르는 전시장,
+여수 아파트 구조를 아는 상담,
+배송·설치·A/S까지 자체 인력이 직접.
+시내 어디서든 15분, 전용 주차장 완비.</p>
+    <p style="margin-top:14px">아래 공식 카카오톡 채널로 상담 문의를 남겨주시면,
+가장 좋은 조건으로 견적 안내드리겠습니다.</p>
+
+    <!-- SNS 아이콘: href만 실제 주소로 바꾸세요 -->
+    <nav class="socials" aria-label="SNS 채널">
+      <a class="social" href="https://www.instagram.com/casamia_yeosu" target="_blank" rel="noopener" aria-label="인스타그램">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="social" href="https://blog.naver.com/casamia_1226" target="_blank" rel="noopener" aria-label="네이버 블로그">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <rect x="1.5" y="4" width="21" height="16" rx="5" fill="currentColor"/>
+          <text x="12" y="15.4" font-size="7.4" font-weight="700" fill="#fff"
+                font-family="sans-serif" text-anchor="middle" letter-spacing=".4">blog</text>
+        </svg>
+      </a>
+      <a class="social" href="https://open.kakao.com/o/sHKI5V1g" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 상담">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="currentColor"/>
+          <text x="12" y="15" font-size="7" font-weight="700" fill="#fff"
+                font-family="sans-serif" text-anchor="middle" letter-spacing=".3">TALK</text>
+        </svg>
+      </a>
+      <a class="social" href="https://naver.me/55rUep7T" target="_blank" rel="noopener" aria-label="네이버 지도 · 플레이스">
+        <svg width="26" height="26" viewBox="0 0 24 24">
+          <path d="M12 1.8c-4 0-7.2 3.2-7.2 7.2 0 5.2 6.2 12 7.2 13.2 1-1.2 7.2-8 7.2-13.2 0-4-3.2-7.2-7.2-7.2Z" fill="currentColor"/>
+          <text x="12" y="12.6" font-size="8" font-weight="700" fill="#fff"
+                font-family="sans-serif" text-anchor="middle">N</text>
+        </svg>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ========== 가로형 링크 카드 ========== -->
+  <section class="section">
+    <a class="card link-card reveal" href="#">
+      <div class="link-row">
+        <div class="thumb">
+          <svg viewBox="0 0 86 86" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="86" height="86" fill="#7C1F2E"/>
+            <rect x="6" y="7" width="74" height="26" rx="3" fill="#FFE9B0" opacity=".18"/>
+            <text x="43" y="18" font-size="7" font-weight="700" fill="#FFE9B0"
+                  font-family="sans-serif" text-anchor="middle">최저가 견적</text>
+            <text x="43" y="28" font-size="6" fill="#F4D9A8"
+                  font-family="sans-serif" text-anchor="middle">신혼 · 입주 혜택</text>
+            <rect x="8" y="38" width="70" height="40" rx="3" fill="#2E2119"/>
+            <rect x="14" y="52" width="58" height="16" rx="3" fill="#C9A87C"/>
+            <rect x="18" y="46" width="20" height="8" rx="3" fill="#EFE2CE"/>
+          </svg>
+        </div>
+        <div class="txt">[대표 상품] 최저가 견적 안내 ｜ [타깃 고객] 특별 혜택</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ========== 슬라이드 배너 ========== -->
+  <section class="section">
+    <div class="card banner-card reveal">
+      <div class="slider" id="slider">
+        <div class="slides" id="slides">
+
+          <!-- 슬라이드 1 : 옐로우 -->
+          <div class="slide">
+            <svg viewBox="0 0 448 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="전국 최저가 할인 배너">
+              <rect width="448" height="360" fill="#F2B324"/>
+              <text x="224" y="34" font-size="12" font-weight="700" fill="#4A3628"
+                    font-family="sans-serif" text-anchor="middle">《 [수식어 · 예: 전국 매출 1위] 》</text>
+              <text x="224" y="80" font-size="30" font-weight="800" fill="#1F5B2E"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">[브랜드] 최저가 할인</text>
+              <text x="224" y="118" font-size="30" font-weight="800" fill="#1F5B2E"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">최대 00% 특별전</text>
+              <g font-family="sans-serif" font-size="11" font-weight="700" fill="#4A3628">
+                <rect x="86"  y="136" width="126" height="24" rx="12" fill="#F7D07A"/>
+                <text x="149" y="152" text-anchor="middle">#[해시태그1]</text>
+                <rect x="236" y="136" width="126" height="24" rx="12" fill="#F7D07A"/>
+                <text x="299" y="152" text-anchor="middle">#[해시태그2]</text>
+              </g>
+              <!-- 쇼룸 일러스트 -->
+              <rect x="56" y="176" width="336" height="160" rx="6" fill="#4A3A2C"/>
+              <rect x="56" y="176" width="336" height="52" fill="#5C4936"/>
+              <g fill="#EFE3D2">
+                <rect x="96" y="252" width="112" height="46" rx="5"/>
+                <rect x="240" y="252" width="112" height="46" rx="5"/>
+              </g>
+              <g fill="#C9A87C">
+                <rect x="96"  y="242" width="112" height="12" rx="4"/>
+                <rect x="240" y="242" width="112" height="12" rx="4"/>
+              </g>
+              <ellipse cx="224" cy="316" rx="120" ry="13" fill="#3A2C21"/>
+              <g stroke="#F7D07A" stroke-width="2" opacity=".6">
+                <path d="M140 176v-12M224 176v-12M308 176v-12"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 슬라이드 2 : 딥레드 -->
+          <div class="slide">
+            <svg viewBox="0 0 448 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="침실 가구 기획전 배너">
+              <rect width="448" height="360" fill="#7C1F2E"/>
+              <text x="224" y="36" font-size="12" font-weight="700" fill="#F4D9A8"
+                    font-family="sans-serif" text-anchor="middle">《 여수 까사미아 단독 기획전 》</text>
+              <text x="224" y="84" font-size="28" font-weight="800" fill="#FFE9B0"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">[카테고리] 최대 00% 할인</text>
+              <text x="224" y="122" font-size="28" font-weight="800" fill="#FFE9B0"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">[기획전 이름] 특별전</text>
+              <g font-family="sans-serif" font-size="11" font-weight="700" fill="#FFF3D6">
+                <rect x="120" y="140" width="90" height="24" rx="12" fill="#5C0F1C"/>
+                <text x="165" y="156" text-anchor="middle">#전시상품</text>
+                <rect x="234" y="140" width="98" height="24" rx="12" fill="#5C0F1C"/>
+                <text x="283" y="156" text-anchor="middle">#한정특가</text>
+              </g>
+              <rect x="56" y="180" width="336" height="156" rx="6" fill="#F0E6D8"/>
+              <rect x="120" y="216" width="208" height="86" rx="8" fill="#FFFFFF"/>
+              <rect x="120" y="204" width="208" height="18" rx="8" fill="#D8C6AC"/>
+              <rect x="146" y="196" width="52" height="14" rx="6" fill="#EDE0CB"/>
+              <rect x="250" y="196" width="52" height="14" rx="6" fill="#EDE0CB"/>
+              <rect x="104" y="200" width="14" height="102" rx="4" fill="#8C6B4F"/>
+              <rect x="330" y="200" width="14" height="102" rx="4" fill="#8C6B4F"/>
+            </svg>
+          </div>
+
+          <!-- 슬라이드 3 : 올리브 -->
+          <div class="slide">
+            <svg viewBox="0 0 448 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="패키지 프로모션 배너">
+              <rect width="448" height="360" fill="#DCE0C4"/>
+              <text x="224" y="40" font-size="12" font-weight="700" fill="#4A3628"
+                    font-family="sans-serif" text-anchor="middle">《 한 번에 완성하는 패키지 》</text>
+              <text x="224" y="88" font-size="30" font-weight="800" fill="#2F4128"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">[상품1]·[상품2]·[상품3]</text>
+              <text x="224" y="126" font-size="30" font-weight="800" fill="#2F4128"
+                    font-family="sans-serif" text-anchor="middle" letter-spacing="-1">BIG3 패키지 혜택</text>
+              <g font-family="sans-serif" font-size="12" font-weight="700">
+                <rect x="150" y="146" width="148" height="26" rx="13" fill="#2F4128"/>
+                <text x="224" y="164" fill="#EDF0DD" text-anchor="middle">묶음 구매 시 추가 할인</text>
+              </g>
+              <g fill="#FFFFFF" opacity=".92">
+                <rect x="52"  y="196" width="118" height="118" rx="12"/>
+                <rect x="180" y="196" width="118" height="118" rx="12"/>
+                <rect x="308" y="196" width="88"  height="118" rx="12"/>
+              </g>
+              <g fill="#8C6B4F">
+                <rect x="70"  y="236" width="82" height="40" rx="7"/>
+                <rect x="200" y="248" width="78" height="12" rx="5"/>
+                <rect x="206" y="260" width="8"  height="26" rx="3"/>
+                <rect x="264" y="260" width="8"  height="26" rx="3"/>
+                <rect x="326" y="240" width="52" height="34" rx="6"/>
+              </g>
+            </svg>
+          </div>
+
+        </div>
+
+        <button class="slider-nav prev" id="prevBtn" aria-label="이전 배너">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="slider-nav next" id="nextBtn" aria-label="다음 배너">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="slider-dots" id="dots" role="tablist" aria-label="배너 선택"></div>
+      </div>
+      <div class="caption">[대표 기획전 제목] ｜ [상품군] 최대 00% 할인</div>
+    </div>
+  </section>
+
+  <!-- ========== 2단 그리드 기획전 ========== -->
+  <section class="section">
+    <div class="card reveal" style="padding:6px 12px 14px">
+      <h2 class="section-title">오직 여수 까사미아에서만 진행하는 특별 기획전</h2>
+      <div class="grid" id="promoGrid"><!-- JS로 생성 --></div>
+    </div>
+  </section>
+
+  <!-- ========== 종료 안내 ========== -->
+  <section class="section">
+    <div class="ended reveal">
+      <strong>본 이벤트는 종료되었습니다.</strong>
+참여해주신 모든 고객님께 감사드리며,
+더 좋은 혜택으로 다시 찾아뵙겠습니다.
+    </div>
+  </section>
+
+  <!-- ========== 아코디언 소식 ========== -->
+  <section class="section">
+    <h2 class="section-title" style="padding-top:4px">매장 소식</h2>
+
+    <div class="acc reveal">
+      <button class="acc-head" aria-expanded="false">
+        <span>여수 까사미아 [직원명] 매니저 고객 만족 우수 선정!</span>
+        <svg class="chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-body-inner">기쁜 소식을 전해드립니다.
+
+여수 까사미아 [직원명] 매니저가 [연도] [분기] 고객 만족도 우수사원으로 선정되었습니다.
+
+항상 고객님의 입장에서 먼저 생각하고, 진심 어린 상담과 친절한 서비스로 만족을 드리기 위해 노력한 결과입니다.<div class="quote">"[직원 소감을 여기에 적으세요. 선정 소감, 브랜드에 대한 자부심, 앞으로의 다짐 등 2~3문장 정도가 자연스럽습니다.]"</div>고객님의 신뢰와 응원 덕분에 받을 수 있었던 뜻깊은 상이라고 생각합니다. 앞으로도 더욱 친절하고 전문적인 상담으로 고객님의 공간에 가장 만족스러운 선택을 제안드리겠습니다.</div>
+      </div>
+    </div>
+
+    <div class="acc reveal">
+      <button class="acc-head" aria-expanded="false">
+        <span>매장 방문 안내 · 영업시간 · 주차</span>
+        <svg class="chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-body-inner">주소 ｜ 전남 여수시 선소로 120
+영업시간 ｜ 매일 11:00 – 19:00
+주차 ｜ 전용 주차장 · 공용 주차장 구비 완료
+전화 ｜ <a href="tel:01025753236" style="color:var(--brand);font-weight:600">010-2575-3236</a>
+
+방문 상담은 예약제로 운영됩니다. 카카오톡 채널로 희망 일시를 남겨주시면 확인 후 안내드립니다.</div>
+      </div>
+    </div>
+
+    <div class="acc reveal">
+      <button class="acc-head" aria-expanded="false">
+        <span>자주 묻는 질문</span>
+        <svg class="chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-body-inner">Q. 견적은 무료인가요?
+A. 네, 상담과 견적은 모두 무료입니다.
+
+Q. 배송과 설치 비용은 별도인가요?
+A. [배송·설치 정책을 적으세요.]
+
+Q. 전시상품 특가는 상태가 어떤가요?
+A. [전시상품 상태 안내를 적으세요.]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 푸터 ========== -->
+  <footer class="footer">
+    <div>여수 까사미아</div>
+    <div class="biz">전남 여수시 선소로 120 ｜ 매일 11:00 – 19:00<br>TEL 010-2575-3236 ｜ 사업자등록번호 [000-00-00000] ｜ 대표 [대표자명]</div>
+  </footer>
+
+</div>
+
+<!-- ========== 하단 고정 CTA ========== -->
+<div class="cta-bar">
+  <div class="cta-group">
+    <a class="cta cta-call" href="tel:01025753236" aria-label="전화로 상담 문의하기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15.6 21a17.5 17.5 0 0 1-12.6-12.6L4.4 4.2a1.4 1.4 0 0 1 1.9-.7l3 1.5a1.4 1.4 0 0 1 .7 1.7l-.8 2.3a13 13 0 0 0 5 5l2.3-.8a1.4 1.4 0 0 1 1.7.7l1.5 3a1.4 1.4 0 0 1-.7 1.9Z"/>
+      </svg>
+      전화 상담
+    </a>
+    <a class="cta" id="ctaBtn" href="#" aria-label="카카오톡으로 상담 문의하기">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.2c5.1 0 9.3 3.3 9.3 7.4 0 4.1-4.2 7.4-9.3 7.4-.6 0-1.2-.05-1.8-.13l-4.1 2.7.8-3.4C4.6 15.7 2.7 13.3 2.7 10.6 2.7 6.5 6.9 3.2 12 3.2Z" fill="currentColor"/>
+      </svg>
+      카카오톡 상담
+    </a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     설정 — 여기 값만 바꾸면 됩니다
+     ============================================================ */
+  var CONFIG = {
+    kakaoUrl : "https://open.kakao.com/o/sHKI5V1g",
+    autoplay : true,
+    interval : 4200
+  };
+
+  /* 2단 그리드 기획전 데이터 — 항목을 자유롭게 추가/삭제하세요 */
+  var PROMOS = [
+    { title:"[기획전 1] 최대 00% 할인 ｜ 프리미엄 [상품군]", bg:"#F2B324", ink:"#1F5B2E", tag:"매트리스", url:"#" },
+    { title:"[기획전 2] 침대 프레임·매트리스 최대 00% 할인", bg:"#7C1F2E", ink:"#FFE9B0", tag:"침실",     url:"#" },
+    { title:"[기획전 3] 식탁 최대 00% 할인 ｜ 전시상품 한정",   bg:"#8C6B4F", ink:"#FFF3D6", tag:"다이닝",   url:"#" },
+    { title:"[기획전 4] 책장 최대 00% 할인 ｜ 전시상품 한정",   bg:"#4A3628", ink:"#F4D9A8", tag:"책장",     url:"#" },
+    { title:"[기획전 5] 거실장 최대 00% 할인 ｜ 한정 특가",     bg:"#2F4128", ink:"#DCE0C4", tag:"거실",     url:"#" },
+    { title:"[기획전 6] 테이블 최대 00% 할인 ｜ 한정 특가",     bg:"#5C4936", ink:"#EFE3D2", tag:"테이블",   url:"#" }
+  ];
+
+  var $  = function(s){ return document.querySelector(s); };
+
+  /* ---------- 토스트 ---------- */
+  var toastEl = $("#toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2000);
+  }
+
+  /* ---------- 기획전 그리드 생성 ---------- */
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function promoSvg(p){
+    return '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'
+      + escapeHtml(p.tag) + ' 기획전 이미지">'
+      + '<rect width="200" height="200" fill="' + p.bg + '"/>'
+      + '<text x="100" y="26" font-size="9" font-weight="700" fill="' + p.ink + '" opacity=".85"'
+      + ' font-family="sans-serif" text-anchor="middle">《 전시상품 한정 특가 》</text>'
+      + '<text x="100" y="60" font-size="19" font-weight="800" fill="' + p.ink + '"'
+      + ' font-family="sans-serif" text-anchor="middle" letter-spacing="-.5">' + escapeHtml(p.tag) + '</text>'
+      + '<text x="100" y="84" font-size="17" font-weight="800" fill="' + p.ink + '"'
+      + ' font-family="sans-serif" text-anchor="middle" letter-spacing="-.5">최대 00% 할인</text>'
+      + '<rect x="20" y="100" width="160" height="86" rx="6" fill="rgba(0,0,0,.28)"/>'
+      + '<rect x="36" y="132" width="128" height="40" rx="6" fill="rgba(255,255,255,.88)"/>'
+      + '<rect x="36" y="122" width="128" height="12" rx="5" fill="rgba(255,255,255,.55)"/>'
+      + '<rect x="52" y="114" width="34" height="10" rx="4" fill="rgba(255,255,255,.7)"/>'
+      + '<rect x="114" y="114" width="34" height="10" rx="4" fill="rgba(255,255,255,.7)"/>'
+      + '</svg>';
+  }
+
+  var grid = $("#promoGrid");
+  PROMOS.forEach(function(p){
+    var a = document.createElement("a");
+    a.className = "card link-card";
+    a.href = p.url;
+    a.innerHTML = '<div class="thumb-box">' + promoSvg(p) + '</div>'
+                + '<div class="cap">' + escapeHtml(p.title) + '</div>';
+    grid.appendChild(a);
+  });
+
+  /* ---------- 슬라이드 배너 ---------- */
+  var slidesEl = $("#slides");
+  var total = slidesEl.children.length;
+  var idx = 0, timer = null;
+
+  var dotsEl = $("#dots");
+  for (var i = 0; i < total; i++){
+    var d = document.createElement("button");
+    d.className = "dot";
+    d.setAttribute("role","tab");
+    d.setAttribute("aria-label", (i + 1) + "번 배너");
+    d.dataset.i = i;
+    dotsEl.appendChild(d);
+  }
+  var dots = dotsEl.children;
+
+  function render(){
+    slidesEl.style.transform = "translateX(" + (-idx * 100) + "%)";
+    for (var i = 0; i < dots.length; i++){
+      dots[i].classList.toggle("on", i === idx);
+      dots[i].setAttribute("aria-selected", i === idx ? "true" : "false");
+    }
+  }
+  function go(n){ idx = (n + total) % total; render(); }
+
+  function start(){
+    if (!CONFIG.autoplay) return;
+    stop();
+    timer = setInterval(function(){ go(idx + 1); }, CONFIG.interval);
+  }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+
+  $("#prevBtn").addEventListener("click", function(){ go(idx - 1); start(); });
+  $("#nextBtn").addEventListener("click", function(){ go(idx + 1); start(); });
+  dotsEl.addEventListener("click", function(e){
+    var b = e.target.closest(".dot");
+    if (b){ go(+b.dataset.i); start(); }
+  });
+
+  var slider = $("#slider");
+  slider.addEventListener("mouseenter", stop);
+  slider.addEventListener("mouseleave", start);
+
+  /* 터치 스와이프 */
+  var sx = 0, sy = 0, dragging = false;
+  slider.addEventListener("touchstart", function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    dragging = true; stop();
+  }, { passive:true });
+  slider.addEventListener("touchend", function(e){
+    if (!dragging) return;
+    dragging = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+    start();
+  });
+
+  /* 탭이 백그라운드일 때 자동재생 정지 */
+  document.addEventListener("visibilitychange", function(){
+    document.hidden ? stop() : start();
+  });
+
+  render();
+  start();
+
+  /* ---------- 아코디언 ---------- */
+  document.querySelectorAll(".acc").forEach(function(acc){
+    var head = acc.querySelector(".acc-head");
+    var body = acc.querySelector(".acc-body");
+    head.addEventListener("click", function(){
+      var open = acc.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      body.style.maxHeight = open ? (body.scrollHeight + 40) + "px" : "0px";
+    });
+  });
+  /* 화면 크기 변경 시 열린 아코디언 높이 재계산 */
+  window.addEventListener("resize", function(){
+    document.querySelectorAll(".acc.open .acc-body").forEach(function(b){
+      b.style.maxHeight = (b.scrollHeight + 40) + "px";
+    });
+  });
+
+  /* ---------- 공유 ---------- */
+  $("#shareBtn").addEventListener("click", function(){
+    var data = { title: document.title, url: location.href };
+    if (navigator.share){
+      navigator.share(data).catch(function(){});
+    } else if (navigator.clipboard && location.protocol !== "file:"){
+      navigator.clipboard.writeText(location.href)
+        .then(function(){ toast("링크를 복사했습니다"); })
+        .catch(function(){ toast("주소창의 링크를 복사해 주세요"); });
+    } else {
+      toast("주소창의 링크를 복사해 주세요");
+    }
+  });
+
+  /* ---------- 알림 ---------- */
+  var bell = $("#bellBtn"), bellOn = false;
+  bell.addEventListener("click", function(){
+    bellOn = !bellOn;
+    bell.classList.toggle("on", bellOn);
+    bell.setAttribute("aria-pressed", bellOn ? "true" : "false");
+    toast(bellOn ? "새 소식 알림을 받습니다" : "알림을 해제했습니다");
+  });
+
+  /* ---------- CTA ---------- */
+  $("#ctaBtn").addEventListener("click", function(e){
+    if (!CONFIG.kakaoUrl){
+      e.preventDefault();
+      toast("CONFIG.kakaoUrl에 카카오톡 채널 주소를 넣어주세요");
+      return;
+    }
+    this.href = CONFIG.kakaoUrl;
+    this.target = "_blank";
+    this.rel = "noopener";
+  });
+
+  /* ---------- 스크롤 등장 애니메이션 ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
